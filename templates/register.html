@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Register Page{% endblock %}
+
+{% block body %}
+    {{ super() }}
+    <div class="reg-login-container">
+        <h2>This is a register page that extends the base template.</h2>
+        <form action="/register" method="post" class="reg-login-form">
+            {{ form.hidden_tag() }}
+            <input type="text" name="username" placeholder="Enter your username">
+            <input type="email" name="email" placeholder="Enter your email">
+            <input type="password" name="password" placeholder="Enter your password">
+            <button type="submit">Register</button>
+        </form>
+    </div>
+{% endblock %}
+</html>

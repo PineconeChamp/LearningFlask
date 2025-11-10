@@ -1,0 +1,74 @@
+body{
+    height: 100%;
+    margin: 0;
+    padding: 5px;
+    font-family: Arial, sans-serif;
+    background-color: antiquewhite;
+}
+.reg-login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.reg-login-form {
+    display: flex;
+    flex-direction: column;
+    width: 300px;
+    margin: 0 auto;
+}
+
+.reg-login-form input {
+    margin-bottom: 10px;
+    padding: 8px;
+    font-size: 16px;
+    border: rgb(162, 190, 214) 1px solid;
+    border-radius: 25px;
+    background-color: rgb(210, 192, 158);
+}
+
+.reg-login-form button {
+    margin-bottom: 10px;
+    padding: 8px;
+    font-size: 16px;
+    border: rgb(148, 176, 200) 1px solid;
+    border-radius: 25px;
+    background-color: rgb(162, 190, 214);
+}
+
+
+.messages-container{
+    height: fit-content;
+}
+
+.messages-container .message-box{
+    border: black 2px solid;
+    margin: 10px;
+    padding: 10px;
+    background-color: lightgray;
+    border-radius: 10px;
+}
+
+.messages-container .comments{
+    border: black 2px solid;
+    margin: 10px;
+    padding: 10px;
+    background-color: lightgray;
+    border-radius: 10px;
+    min-height: 75vh;
+    height: fit-content;
+}
+
+.messages-container .comments li{   
+    padding-bottom: 1.5rem;
+    font-size: large;
+}
+
+.messages-container input[type="text"]{
+    width: 90%;
+    padding: 10px;
+    margin-right: 10px;
+    border: black 1px solid;
+    border-radius: 5px;
+}

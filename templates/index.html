@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Home Page{% endblock %}
+
+{% block head %}
+    {{ super() }}
+    <style>
+        /* your custom styles here */
+    </style>
+{% endblock %}
+
+{% block body %}
+    {{ super() }}
+
+    <h1>Hello, World!</h1>
+
+    <div class="messages-container">
+        <div class="comments">     
+            <ul id="commentList">
+                {% for comment in comments %}
+                    <li>{{ comment }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        
+        <div class="message-box">
+            <form id="messageForm">
+                <input type="text" name="Message" placeholder="Enter a message" id="messageInput" required>
+                <button type="submit">Submit</button>
+            </form>
+        </div>
+    </div>
+
+    <p id="result"></p>
+
+    <script>
+        const form = document.getElementById('messageForm');
+        const commentList = document.getElementById('commentList');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const formData = new FormData(form);
+
+            const response = await fetch('/update-content', {
+                method: 'POST',
+                body: formData
+            });
+
+            const data = await response.json();
+
+            if (data.comment) {
+                // Create and append the new <li>
+                const li = document.createElement('li');
+                li.textContent = data.comment;
+                commentList.appendChild(li);
+            }
+
+            // Clear the input field
+            form.reset();
+        });
+    </script>
+{% endblock %}
